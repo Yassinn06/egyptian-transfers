@@ -1,0 +1,102 @@
+[
+  {
+    "id": "alahly",
+    "name": "Al Ahly",
+    "logo": "images/clubs/al-ahly-sc-logo-footylogos.svg"
+  },
+  {
+    "id": "zamalek",
+    "name": "Zamalek",
+    "logo": "images/clubs/zamalek-sc-logo-footylogos.svg"
+  },
+  {
+    "id": "pyramids",
+    "name": "Pyramids FC",
+    "logo": "images/clubs/pyramids-fc-logo-footylogos.svg"
+  },
+  {
+    "id": "masry",
+    "name": "Al Masry",
+    "logo": "images/clubs/al-masry-sc-logo-footylogos.svg"
+  },
+  {
+    "id": "ittihad",
+    "name": "Ittihad Alexandria",
+    "logo": "images/clubs/ittihad-alexandria-logo-footylogos.png"
+  },
+  {
+    "id": "smouha",
+    "name": "Smouha",
+    "logo": "images/clubs/smouha-logo-footylogos.png"
+  },
+  {
+    "id": "ceramica",
+    "name": "Ceramica Cleopatra",
+    "logo": "images/clubs/ceramica-cleopatra.f0c2ddd7.png"
+  },
+  {
+    "id": "enppi",
+    "name": "ENPPI",
+    "logo": "images/clubs/enppi-sc-logo-footylogos.svg"
+  },
+  {
+    "id": "national-bank",
+    "name": "National Bank of Egypt",
+    "logo": "images/clubs/bank-el-ahly-logo-footylogos.png"
+  },
+  {
+    "id": "el-gouna",
+    "name": "El Gouna",
+    "logo": "images/clubs/el-gouna-fc-logo-footylogos.svg"
+  },
+  {
+    "id": "modern-sport",
+    "name": "Modern Sport",
+    "logo": "images/clubs/modern-sport-logo-footylogos.png"
+  },
+  {
+    "id": "mokawloon",
+    "name": "El Mokawloon Al Arab",
+    "logo": "images/clubs/el-mokawloon-logo-footylogos.png"
+  },
+  {
+    "id": "ghazl",
+    "name": "Ghazl El Mahalla",
+    "logo": "images/clubs/ghazl-el-mahalla.e5eea82f.png"
+  },
+  {
+    "id": "petrojet",
+    "name": "Petrojet",
+    "logo": "images/clubs/petrojet.9cbe214d.png"
+  },
+  {
+    "id": "talaea",
+    "name": "Tala'ea El Gaish",
+    "logo": "images/clubs/talaea-el-geish-logo-footylogos.svg"
+  },
+  {
+    "id": "wadi-degla",
+    "name": "Wadi Degla",
+    "logo": "images/clubs/wadi-degla-sc-logo-footylogos.svg"
+  },
+  {
+    "id": "zed",
+    "name": "ZED FC",
+    "logo": "images/clubs/zed-fc-logo-footylogos.svg"
+  },
+  {
+    "id": "qanah",
+    "name": "El Qanah",
+    "logo": "images/clubs/el-qanah.247cc062.png"
+  },
+  {
+    "id": "asyut",
+    "name": "Asyut Petroleum",
+    "logo": "images/clubs/asyut-petroleum.dcfa84bb.png"
+  },
+  {
+    "id": "abu-qir",
+    "name": "Abu Qir Fertilizers",
+    "logo": "images/clubs/abu-qir-semad.ee9dd2bb.png"
+  }
+]

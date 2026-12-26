@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Egyptian Transfers 2026/2027</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Compact, centered transfers table with its own scroll area */
+        .transfers-section {
+            text-align: center;
+        }
+
+        .transfers-section .transfer-table-wrapper {
+            width: min(900px, 92%);
+            max-height: 390px;
+            margin: 22px auto 0;
+            overflow-y: auto;
+            overflow-x: auto;
+            border-radius: 12px;
+            scrollbar-width: thin;
+        }
+
+        .transfers-section table {
+            width: 100%;
+            margin: 0 auto;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .transfers-section th,
+        .transfers-section td {
+            padding: 9px 12px;
+            font-size: 13px;
+            line-height: 1.35;
+            white-space: nowrap;
+        }
+
+        .transfers-section thead th {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+
+        .transfers-section .player-number {
+            font-size: 11px;
+            margin-left: 6px;
+        }
+
+        .transfers-section .club-cell img {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+            vertical-align: middle;
+            margin-right: 6px;
+        }
+
+        @media (max-width: 600px) {
+            .transfers-section .transfer-table-wrapper {
+                width: 96%;
+                max-height: 340px;
+            }
+            .transfers-section th,
+            .transfers-section td {
+                padding: 8px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a class="logo" href="#home" aria-label="Egyptian Transfers home">
+            <img class="logo-mark" src="https://upload.wikimedia.org/wikipedia/commons/9/98/Egyptian_Premier_League_logo_2026.svg" alt="Egyptian Premier League logo">
+            <span>Egyptian Transfers <strong>2026</strong></span>
+        </a>
+        <nav aria-label="Main navigation">
+            <a href="#home" class="active">Home</a>
+            <a href="#transfers">Transfers</a>
+            <a href="#clubs">Clubs</a>
+        </nav>
+        <div class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="site-search" type="search" placeholder="Search player or club..." aria-label="Search player or club">
+        </div>
+    </header>
+
+    <main class="site-shell" id="home">
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">EGYPTIAN PREMIER LEAGUE</p>
+                <h1>Transfers <span>2026/2027</span></h1>
+                <p class="hero-copy">Follow player movements across the Egyptian Premier League.</p>
+                <a class="hero-button" href="#transfers">Explore Transfers <span>→</span></a>
+            </div>
+            <div class="league-emblem">
+                <img class="league-trophy" src="images/league-trophy.png" alt="Egyptian Premier League trophy">
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat total">
+                    <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></svg></span>
+                    <div class="stat-info"><strong id="total-transfers">0</strong><small>Total Transfers</small></div>
+                </div>
+                <div class="hero-stat incoming">
+                    <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+                    <div class="stat-info"><strong id="incoming-transfers">0</strong><small>Incoming</small></div>
+                </div>
+                <div class="hero-stat outgoing">
+                    <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5m6 6-6-6 6-6"/></svg></span>
+                    <div class="stat-info"><strong id="outgoing-transfers">0</strong><small>Outgoing</small></div>
+                </div>
+                <div class="hero-stat completed">
+                    <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span>
+                    <div class="stat-info"><strong id="completed-transfers">0</strong><small>Completed</small></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="dashboard-layout">
+            <section class="transfers-section" id="transfers">
+                <div class="section-heading">
+                    <h2>Latest Transfers</h2>
+                    <a href="#transfers">View All Transfers <span>→</span></a>
+                </div>
+                <p class="section-description">Latest player movements in the Egyptian Premier League.</p>
+                <div class="transfer-table-wrapper">
+                    <table>
+                        <thead><tr><th>Player</th><th>From</th><th class="arrow-heading"></th><th>To</th><th>Status</th></tr></thead>
+                        <tbody>
+                            <tr><td>Loading transfers...</td><td></td><td></td><td></td><td></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <aside class="dashboard-sidebar">
+                <section class="side-card">
+                    <h2>Most Active Clubs</h2>
+                    <p class="side-description">Clubs involved in the most movements</p>
+                    <ol id="active-clubs-list" class="active-clubs-list">
+                        <li><span class="rank">1</span><span>Loading clubs...</span></li>
+                    </ol>
+                </section>
+                <section class="season-card">
+                    <div><span>EGYPTIAN</span><strong>Premier League<br><em>2026/2027</em></strong></div>
+                    <div class="stadium-lines" aria-hidden="true">🏟</div>
+                </section>
+            </aside>
+        </div>
+
+        <section class="clubs-section" id="clubs">
+            <div class="section-heading"><h2>Egyptian Premier League Clubs</h2></div>
+            <div id="clubs-container" class="clubs-grid"></div>
+        </section>
+    </main>
+
+    <style>
+        :root{--page:#050908;--panel:#0c1512;--panel2:#111c18;--line:rgba(255,255,255,.09);--green:#35d65b;--muted:#a6b0aa;--white:#f4f7f5}
+        *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:radial-gradient(ellipse at 50% 0%,#14221c 0%,var(--page) 52%);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+        .navbar{width:min(1180px,94%);min-height:66px;margin:26px auto 0;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px;background:rgba(5,12,9,.96);border:1px solid var(--line);border-radius:18px 18px 0 0;position:relative;z-index:5}
+        .logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:18px;line-height:1.05}.logo strong{display:block;color:var(--green)}.logo-mark{display:block;width:48px;height:40px;object-fit:contain;flex:0 0 auto;background:transparent;border-radius:5px;padding:0}.navbar nav{display:flex;align-items:center;gap:34px}.navbar nav a{color:#d6ddd8;text-decoration:none;font-size:14px;padding:12px 8px;border-bottom:2px solid transparent}.navbar nav a:hover,.navbar nav a.active{color:var(--green);border-color:var(--green)}
+        .search-box{display:flex;align-items:center;gap:9px;width:245px;padding:9px 13px;background:#141b1e;border:1px solid #30393b;border-radius:24px;color:#dce4df}.search-box span{font-size:22px;line-height:15px}.search-box input{min-width:0;width:100%;border:0;outline:0;background:transparent;color:#fff;font-size:12px}.search-box input::placeholder{color:#aab3b0}
+        .site-shell{width:min(1180px,94%);margin:0 auto 50px;background:linear-gradient(180deg,#09110e,#070c0a);border:1px solid rgba(255,255,255,.05);border-top:0;box-shadow:0 24px 70px #0008}
+        .hero{display:grid;grid-template-columns:minmax(0,1fr) 230px;grid-template-areas:"content emblem" "stats stats";column-gap:24px;row-gap:8px;min-height:0;padding:34px 48px 24px;position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(4,10,8,.96) 0%,rgba(5,14,12,.82) 52%,rgba(4,11,10,.5) 100%),radial-gradient(ellipse at 75% 45%,#31413c 0%,#15231f 35%,#0b1511 70%);border-bottom:1px solid var(--line)}
+        .hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(105deg,transparent 0 80px,rgba(255,255,255,.018) 81px 83px),linear-gradient(180deg,transparent 65%,rgba(0,0,0,.65));pointer-events:none}.hero-content{grid-area:content;position:relative;z-index:1;max-width:560px}.eyebrow{margin:0 0 8px;color:#d9e3dd;font-size:16px;font-weight:700;letter-spacing:.04em}.hero h1{margin:0;font-size:42px;line-height:1.08;font-weight:800}.hero h1 span{display:block;color:var(--green);font-size:48px}.hero-copy{margin:12px 0 16px;color:#d0d8d3;font-size:14px}.hero-button{display:inline-flex;align-items:center;gap:12px;padding:10px 17px;border-radius:7px;background:var(--green);color:#061009;text-decoration:none;font-size:13px;font-weight:800}.hero-button span{font-size:18px}
+        .league-emblem{grid-area:emblem;position:relative;width:100%;height:245px;display:grid;place-items:center;filter:drop-shadow(0 12px 18px #000b);z-index:1}.league-trophy{display:block;width:100%;height:100%;object-fit:contain}.emblem-inner{width:145px;height:145px;border:1px solid #c9a75e;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e4c77e;text-align:center;font-size:10px;letter-spacing:2px}.emblem-inner b{font-size:46px;line-height:1.1;color:#f1d17c}.emblem-inner small{margin-top:5px;color:#d8ddd8;font-size:9px;letter-spacing:1px}
+        .hero-stats{grid-area:stats;position:relative!important;inset:auto!important;transform:none!important;z-index:2;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px;width:100%!important;margin:0!important;max-width:none!important;clear:both}
+        .hero-stat{display:flex;align-items:center;gap:14px;min-height:76px;padding:12px 17px;background:linear-gradient(145deg,rgba(20,31,27,.96),rgba(12,20,17,.96));border:1px solid rgba(255,255,255,.085);border-radius:13px;box-shadow:0 8px 22px rgba(0,0,0,.16);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+        .hero-stat:hover{transform:translateY(-3px);border-color:rgba(53,214,91,.38);box-shadow:0 12px 26px rgba(0,0,0,.24),0 0 18px rgba(53,214,91,.07)}
+        .stat-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;background:rgba(190,210,198,.08);color:#c9d5cd}
+        .stat-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+        .hero-stat.incoming .stat-icon{background:rgba(53,214,91,.11);color:#35d65b}
+        .hero-stat.outgoing .stat-icon{background:rgba(229,77,98,.11);color:#ed6677}
+        .hero-stat.completed .stat-icon{background:rgba(190,210,198,.09);color:#d6e2da}
+        .stat-info{min-width:0}.hero-stat strong{display:block;color:#f5faf6;font-size:25px;line-height:1;font-weight:800;letter-spacing:-.7px;font-variant-numeric:tabular-nums}
+        .hero-stat small{display:block;margin-top:6px;color:#aebbb3;font-size:11px;font-weight:600;letter-spacing:.035em}
+        .dashboard-layout{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(245px,.85fr);gap:20px;padding:24px 28px 18px}.transfers-section{min-width:0;text-align:left}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px}.section-heading h2,.side-card h2{margin:0;padding-left:12px;border-left:4px solid var(--green);font-size:21px}.section-heading>a{color:var(--green);font-size:12px;text-decoration:none;white-space:nowrap}.section-description{margin:0 0 13px;color:var(--muted);font-size:12px}
+        .transfers-section .transfer-table-wrapper{width:100%;max-height:410px;margin:0;overflow:auto;border:1px solid var(--line);border-radius:10px;background:#0d1512;scrollbar-width:thin;scrollbar-color:#52645a #101714}.transfers-section table{width:100%;min-width:600px;border-collapse:separate;border-spacing:0;font-size:12px}.transfers-section th{position:sticky;top:0;z-index:2;background:#17211d;color:#d9e2dc;text-align:left;font-size:11px;letter-spacing:.02em}.transfers-section th,.transfers-section td{padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}.transfers-section tbody tr{background:#101916}.transfers-section tbody tr:nth-child(even){background:#0d1512}.transfers-section tbody tr:hover{background:#17241d}.transfers-section td:first-child{font-weight:700;color:#f1f5f2}.transfers-section .player-number{display:inline-block;margin-left:7px;color:#9ba8a0;font-size:10px;font-weight:400}.transfers-section .club-cell{color:#d4ddd7}.transfers-section .club-cell img{width:23px;height:23px;object-fit:contain;vertical-align:middle;margin-right:7px}.transfers-section .movement-arrow{text-align:center;color:#d9e4dd;font-size:18px}.status-badge{display:inline-block;padding:5px 9px;border-radius:5px;background:#163b25;color:#8be99f;font-size:10px}
+        .dashboard-sidebar{display:flex;flex-direction:column;gap:16px;min-width:0}.side-card{padding:17px 15px;background:#0e1713;border:1px solid var(--line);border-radius:11px}.side-card h2{font-size:17px}.side-description{margin:8px 0 12px;color:var(--muted);font-size:11px}.active-clubs-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}.active-clubs-list li{display:flex;align-items:center;gap:9px;min-height:35px;padding:5px 7px;background:#151f1a;border-radius:6px;color:#e2e9e4;font-size:12px}.active-clubs-list .rank{width:23px;height:23px;display:grid;place-items:center;background:#26332d;border-radius:5px;color:#fff;font-weight:700}.active-clubs-list img{width:22px;height:22px;object-fit:contain}.active-clubs-list .count{margin-left:auto;color:var(--green);font-weight:700}.season-card{min-height:145px;padding:20px;display:flex;justify-content:space-between;align-items:center;overflow:hidden;border:1px solid var(--line);border-radius:11px;background:linear-gradient(115deg,#1b2a23,#0c1511 68%,#24342b)}.season-card span{display:block;color:#d7e0da;font-size:10px;letter-spacing:2px}.season-card strong{display:block;margin-top:8px;font-size:20px;line-height:1.2}.season-card em{color:var(--green);font-style:normal}.stadium-lines{font-size:54px;opacity:.55}
+        .clubs-section{padding:20px 28px 32px;border-top:1px solid var(--line)}.clubs-section h2{margin:0 0 18px;padding-left:12px;border-left:4px solid var(--green);font-size:21px}.clubs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px}.club-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:105px;padding:14px;background:#101915;border:1px solid var(--line);border-radius:9px}.club-card img{width:38px;height:38px;object-fit:contain}.club-card h3{margin:0;color:#dfe7e1;font-size:12px;text-align:center}
+        @media(max-width:850px){.navbar{flex-wrap:wrap;padding:12px 16px}.navbar nav{order:3;width:100%;justify-content:center;gap:22px}.search-box{width:min(240px,48%)}.hero{grid-template-columns:minmax(0,1fr) 150px;padding:30px 25px 18px}.league-emblem{height:175px}.hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}.hero h1{font-size:34px}.hero h1 span{font-size:38px}.dashboard-layout{grid-template-columns:1fr;padding:20px}.dashboard-sidebar{display:grid;grid-template-columns:1fr 1fr}.clubs-section{padding:20px}}
+        @media(max-width:560px){.navbar{margin-top:10px;width:96%;border-radius:12px 12px 0 0}.logo{font-size:15px}.search-box{order:2;width:100%}.navbar nav{order:3}.hero{grid-template-columns:minmax(0,1fr) 86px;column-gap:8px;padding:25px 17px 16px}.hero h1{font-size:29px}.hero h1 span{font-size:32px}.hero-copy{max-width:100%;font-size:12px}.league-emblem{height:115px;opacity:.95}.hero-stats{gap:7px}.hero-stat{min-height:64px;padding:8px;gap:8px}.stat-icon{width:32px;height:32px;flex-basis:32px;border-radius:9px}.stat-icon svg{width:18px;height:18px}.hero-stat strong{font-size:18px}.hero-stat small{font-size:9px;letter-spacing:0}.dashboard-layout{padding:17px 12px}.section-heading h2,.clubs-section h2{font-size:18px}.section-heading>a{font-size:10px}.dashboard-sidebar{grid-template-columns:1fr}.clubs-section{padding:18px 12px 25px}}
+    </style>
+
+<script src="js/app.js"></script>
+</body>
+
+
+</html>
